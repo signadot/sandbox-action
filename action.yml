@@ -1,5 +1,5 @@
 name: 'Signadot Sandbox'
-description: 'Ephemeral preview environments for Kubernetes microservices — create a Signadot sandbox for this PR'
+description: 'Give every pull request an ephemeral environment, so the change is verified before it merges.'
 author: 'Signadot'
 branding:
   icon: 'box'
