@@ -3,6 +3,25 @@
 Each entry below is the body of the matching GitHub release. Releases are immutable
 once published, so an entry is final before its tag is cut.
 
+## v0.1.1
+
+The Action now runs `signadot` CLI **v1.9.1** by default. v1.9.1 is v1.9.0 rebuilt with
+Go 1.27.3, whose `crypto/x509` distrusts the eMudhra intermediate CAs whose private keys
+were exposed ([CVE-2026-111943](https://pkg.go.dev/vuln/GO-2026-6809)); the CLI itself
+is otherwise unchanged. `cli-version` still selects another release, and the Action
+still accepts v1.9.0 or later.
+
+No changes to inputs, outputs or behaviour. The description on the Marketplace listing
+is shorter.
+
+```yaml
+- uses: signadot/sandbox-action@v0.1.1
+```
+
+To pin to a commit instead, use the SHA this release points at, shown on the release
+page: `uses: signadot/sandbox-action@<full-commit-sha> # v0.1.1`. If you stay on
+v0.1.0, `cli-version: v1.9.1` runs the rebuilt CLI there too.
+
 ## v0.1.0
 
 The first release of the Signadot Sandbox Action: a [Signadot](https://www.signadot.com)
