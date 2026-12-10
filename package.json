@@ -1,6 +1,6 @@
 {
   "name": "signadot-sandbox-action",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "GitHub Action to create a Signadot sandbox for a pull request",
   "private": true,
   "packageManager": "pnpm@10.33.0",

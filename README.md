@@ -1,8 +1,8 @@
 # Signadot Sandbox Action
 
-Create an ephemeral [Signadot](https://signadot.com) sandbox — a preview environment
-for your Kubernetes microservices — for every pull request, with zero spec authoring
-in the common case.
+Give every pull request an ephemeral environment, so the change is verified before it
+merges: a [Signadot](https://signadot.com) sandbox, created from a few workflow inputs,
+with zero spec authoring in the common case.
 
 The Action turns your workflow inputs into a complete sandbox spec — deriving the
 sandbox name, resolving images, merging env, and stamping the labels the Signadot
@@ -36,22 +36,22 @@ applies, byte for byte.
 
 ## Status
 
-`0.1.0`, the first release. The interface may still change between `0.x` releases,
-so pin an exact version. Every example here uses `signadot/sandbox-action@v0.1.0`, and
-there is deliberately no moving `@v0` or `@v1` tag: while the interface can still
-change, moving to a new version should be a change you make, not one that happens to
-you.
+`0.1.1` is the current release; [CHANGELOG.md](CHANGELOG.md) lists what each release
+changed. The interface may still change between `0.x` releases, so pin an exact
+version. Every example here uses `signadot/sandbox-action@v0.1.1`, and there is
+deliberately no moving `@v0` or `@v1` tag: while the interface can still change, moving
+to a new version should be a change you make, not one that happens to you.
 
 To pin to a commit rather than a tag — which organisations that require actions to be
 SHA-pinned have to do — use the full SHA of the commit the release points at, with the
 version as a trailing comment:
 
 ```yaml
-- uses: signadot/sandbox-action@<full-commit-sha> # v0.1.0
+- uses: signadot/sandbox-action@<full-commit-sha> # v0.1.1
 ```
 
-The SHA is on the [release page](https://github.com/signadot/sandbox-action/releases/tag/v0.1.0),
-or from `gh api repos/signadot/sandbox-action/commits/v0.1.0 --jq .sha`. Dependabot and
+The SHA is on the [release page](https://github.com/signadot/sandbox-action/releases/tag/v0.1.1),
+or from `gh api repos/signadot/sandbox-action/commits/v0.1.1 --jq .sha`. Dependabot and
 Renovate update the SHA and the comment together when a new release is out.
 
 The Action needs `signadot` CLI **v1.9.0 or later**, and by default runs the release
@@ -74,7 +74,7 @@ own `signadot` on `PATH`, or `SIGNADOT_CLI_PATH`.
 ## Quick start
 
 ```yaml
-- uses: signadot/sandbox-action@v0.1.0
+- uses: signadot/sandbox-action@v0.1.1
   id: sbx
   with:
     api-key: ${{ secrets.SIGNADOT_API_KEY }}
@@ -130,7 +130,7 @@ per fork; otherwise put `image=` on each line.
 
 ```yaml
 # uniform image convention — one image, resolved per workload
-- uses: signadot/sandbox-action@v0.1.0
+- uses: signadot/sandbox-action@v0.1.1
   with:
     api-key: ${{ secrets.SIGNADOT_API_KEY }}
     org: acme
@@ -143,7 +143,7 @@ per fork; otherwise put `image=` on each line.
 
 ```yaml
 # per-fork images, still no YAML objects
-- uses: signadot/sandbox-action@v0.1.0
+- uses: signadot/sandbox-action@v0.1.1
   with:
     api-key: ${{ secrets.SIGNADOT_API_KEY }}
     org: acme
@@ -180,7 +180,7 @@ starts with `#` is skipped.
 ## Multi-fork with an image convention and a resource
 
 ```yaml
-- uses: signadot/sandbox-action@v0.1.0
+- uses: signadot/sandbox-action@v0.1.1
   with:
     api-key: ${{ secrets.SIGNADOT_API_KEY }}
     org: acme
@@ -234,7 +234,7 @@ a `{kind, namespace, name}` object, with an optional `image`.
     echo "list=$(jq -cn --argjson ch '${{ steps.filter.outputs.changes }}' \
       '[$ch[] | {kind: "Deployment", namespace: "hotrod", name: .}]')" >> "$GITHUB_OUTPUT"
 
-- uses: signadot/sandbox-action@v0.1.0
+- uses: signadot/sandbox-action@v0.1.1
   if: steps.filter.outputs.changes != '[]'
   with:
     api-key: ${{ secrets.SIGNADOT_API_KEY }}
@@ -254,7 +254,7 @@ enough — pass it as `template-file`. It is an input on the same action, not a 
 one, so nothing else about the step changes:
 
 ```yaml
-- uses: signadot/sandbox-action@v0.1.0
+- uses: signadot/sandbox-action@v0.1.1
   with:
     api-key: ${{ secrets.SIGNADOT_API_KEY }}
     cluster: stage-eks                        # unchanged
@@ -344,7 +344,7 @@ add.
 Labels merge key by key with yours winning, and the `signadot/*` pair is stamped only
 if neither key is already present — see [Labels](#labels) for why it is all-or-nothing.
 
-`signadot/sandbox-action/from-template@v0.1.0` is an alias for this, for discoverability.
+`signadot/sandbox-action/from-template@v0.1.1` is an alias for this, for discoverability.
 It takes the same inputs and does the same thing.
 
 ### Going the other way
@@ -364,10 +364,10 @@ run should get its own.
 
 | Action | Use it for |
 |---|---|
-| `signadot/sandbox-action@v0.1.0` | Create or update a sandbox, from inputs or from your own document |
-| `signadot/sandbox-action/from-template@v0.1.0` | Alias for the above with `template-file` |
-| `signadot/sandbox-action/delete@v0.1.0` | Delete a sandbox explicitly |
-| `signadot/sandbox-action/install-cli@v0.1.0` | Put the `signadot` CLI on `PATH` |
+| `signadot/sandbox-action@v0.1.1` | Create or update a sandbox, from inputs or from your own document |
+| `signadot/sandbox-action/from-template@v0.1.1` | Alias for the above with `template-file` |
+| `signadot/sandbox-action/delete@v0.1.1` | Delete a sandbox explicitly |
+| `signadot/sandbox-action/install-cli@v0.1.1` | Put the `signadot` CLI on `PATH` |
 
 ### Installing the CLI
 
@@ -377,7 +377,7 @@ release the sandbox actions run, so a job that uses both ends up with one CLI; s
 `version` to install another, or `latest`.
 
 ```yaml
-- uses: signadot/sandbox-action/install-cli@v0.1.0
+- uses: signadot/sandbox-action/install-cli@v0.1.1
 - run: signadot smart-test run --sandbox ${{ steps.sbx.outputs.sandbox-name }}
 ```
 
@@ -395,7 +395,7 @@ between them is a workflow decision rather than a spec one.
 ```yaml
 - name: Tear down at the end of the job
   if: always()
-  uses: signadot/sandbox-action/delete@v0.1.0
+  uses: signadot/sandbox-action/delete@v0.1.1
   with:
     api-key: ${{ secrets.SIGNADOT_API_KEY }}
     name: ${{ steps.sbx.outputs.sandbox-name }}
@@ -622,7 +622,7 @@ Every `signadot` command the Action runs tells the Signadot API which integratio
 made the request, in one request header:
 
 ```
-signadot-client-context: integration=sandbox-action,integration-version=0.1.0
+signadot-client-context: integration=sandbox-action,integration-version=0.1.1
 ```
 
 That is all it sends: the name and version of this Action. It adds nothing to your
