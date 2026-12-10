@@ -1,8 +1,8 @@
 # Signadot Sandbox Action
 
-Create an ephemeral [Signadot](https://signadot.com) sandbox — a preview environment
-for your Kubernetes microservices — for every pull request, with zero spec authoring
-in the common case.
+Give every pull request an ephemeral environment, so the change is verified before it
+merges: a [Signadot](https://signadot.com) sandbox, created from a few workflow inputs,
+with zero spec authoring in the common case.
 
 The Action turns your workflow inputs into a complete sandbox spec — deriving the
 sandbox name, resolving images, merging env, and stamping the labels the Signadot
